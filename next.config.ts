@@ -1,12 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // photos ship exactly as uploaded, no resizing, no re-encoding
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

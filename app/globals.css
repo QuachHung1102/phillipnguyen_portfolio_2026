@@ -1,26 +1,240 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-muc: #1a2632;
+  --color-giay: #fbf7ed;
+  --color-nen: #f5f0e4;
+  --color-cam: #f1823b;
+  --color-dem: #132336;
+  --color-troi: #c7d7e1;
+  --color-xam: #66717b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-tieu-de: var(--chu-tieu-de), var(--chu-du-phong), sans-serif;
+  --font-nhan: var(--chu-nhan), var(--chu-du-phong), monospace;
+  --font-than: var(--chu-than), var(--chu-du-phong), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scrollbar-gutter: stable;
+}
+
+/* page stays put while a certificate is open */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* mono labels. the double spaces are on purpose, do not "fix" them */
+@utility nhan {
+  @apply font-nhan font-bold whitespace-pre-wrap;
+}
+
+@utility doan {
+  @apply text-[18px] leading-[26px];
+}
+
+/* the classic manga panel */
+@utility khung {
+  @apply border-2 border-muc bg-giay;
+}
+
+/* border drawn over the photo, so the crop stays the same */
+@utility vien-anh {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-muc);
+    pointer-events: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* underline gets a second coat on hover */
+@utility lien-ket {
+  @apply nhan underline bg-no-repeat transition-[background-size] duration-300;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* button jumps off the page a little */
+@utility nut-truyen {
+  @apply transition-[translate,box-shadow] duration-150;
+
+  &:hover,
+  &:focus-visible {
+    translate: -3px -3px;
+    box-shadow: 3px 3px 0 var(--color-muc);
+  }
+}
+
+/* glare sweep, like tilting a laminated certificate */
+@utility loa-sang {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(-45deg, transparent 60%, rgb(255 255 255 / 0.55) 70%, transparent 100%) no-repeat;
+    background-size: 250% 250%;
+    background-position: -100% -100%;
+    transition: background-position 650ms ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    background-position: 100% 100%;
+  }
+}
+
+/* photos lean in when you point at them */
+@utility phong-to {
+  & img {
+    transition: scale 500ms ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    scale: 1.04;
+  }
+}
+
+/* hidden until GSAP picks it up. no JS or no motion? then it just shows */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cho-hien {
+    visibility: hidden;
+  }
+}
+
+/* the hero art lives in a centred 1440 window. on bigger monitors both sides of that window melt into the paper
+   by the same amount, so it never looks lopsided. the fades are 0 at the mockup size, nothing changes there */
+.cua-so-nen {
+  --mo-ngang: clamp(0px, calc((100vw - 1480px) / 2), 220px);
+  --mo-duoi: clamp(0px, calc(100vh - 1240px), 180px);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--mo-ngang), #000 calc(100% - var(--mo-ngang)), transparent),
+    linear-gradient(to bottom, #000 calc(100% - var(--mo-duoi)), transparent);
+  mask-composite: intersect;
+}
+
+/* hero art drifts a bit slower than the page */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nen-troi {
+      animation: troi-nen linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes troi-nen {
+  to {
+    translate: 0 70px;
+  }
+}
+
+/* certificate viewer pops in like a sound effect */
+.khung-xem {
+  opacity: 0;
+  scale: 0.94;
+  transition:
+    opacity 180ms ease-out,
+    scale 260ms cubic-bezier(0.2, 1.5, 0.4, 1),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background 180ms ease-out,
+      overlay 260ms allow-discrete,
+      display 260ms allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    scale: 1;
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.25);
+    }
+  }
+}
+
+@starting-style {
+  .khung-xem[open] {
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  .khung-xem[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+
+/* turning to the next issue: new page slashes in over the old one */
+::view-transition-group(thanh-dieu-huong) {
+  animation: none;
+  z-index: 10;
+}
+
+/* old page holds still underneath, no default cross-fade muddying the slash */
+::view-transition-old(root),
+::view-transition-old(.trang-ra) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-group(.trang-vao-toi),
+::view-transition-group(.trang-vao-lui) {
+  z-index: 2;
+}
+
+::view-transition-new(.trang-vao-toi) {
+  animation: 480ms cubic-bezier(0.7, 0, 0.2, 1) both lat-toi;
+}
+
+::view-transition-new(.trang-vao-lui) {
+  animation: 480ms cubic-bezier(0.7, 0, 0.2, 1) both lat-lui;
+}
+
+@keyframes lat-toi {
+  from {
+    clip-path: polygon(115% 0, 115% 0, 100% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%);
+  }
+}
+
+@keyframes lat-lui {
+  from {
+    clip-path: polygon(0 0, 0 0, -15% 100%, -15% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
