@@ -3,6 +3,7 @@ import Anh from "@/components/Anh";
 import ChanTrang from "@/components/ChanTrang";
 import KhungTrang from "@/components/KhungTrang";
 import LienKetNgoai from "@/components/LienKetNgoai";
+import TheVideo from "@/components/TheVideo";
 import TieuDeTrang from "@/components/TieuDeTrang";
 import ChuTach from "@/components/effects/ChuTach";
 import HienDan from "@/components/effects/HienDan";
@@ -12,13 +13,6 @@ export const metadata: Metadata = {
   description: "Projects and prototypes that each started with a real problem, or simply a question.",
 };
 
-// paste the YouTube link (or just the id) here. leave it empty and the grey placeholder comes back
-const VIDEO_TRAM_UV = "https://youtu.be/ZgXJGZ4oqKo";
-
-// people paste whole links, so fish the 11-character id out of whatever is in there
-const layMaVideo = (lienKet: string) =>
-  lienKet.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? lienKet;
-const ANH_CANH_BAO_LU = "https://drive.google.com/drive/folders/16egTU8JCJphMkjXoXX6EyN9n6gjXd92F?usp=drive_link";
 const KHO_MA_WRO = "https://github.com/TungNguyenXachNuocBoCam/XLR8-Future-Engineers-2026";
 
 const nghienCuu = [
@@ -32,30 +26,52 @@ const nghienCuu = [
   },
 ];
 
+const anhBaoLu = [
+  { src: "/hinh/du-an/canh-bao-lu.jpg", alt: "The flood-warning prototype" },
+  { src: "/hinh/du-an/lap-tram-bao-lu.png", alt: "Three teammates mounting the warning station on a post beside a rice field" },
+  { src: "/hinh/du-an/do-suoi.png", alt: "The team checking the stream with a long bamboo pole" },
+  { src: "/hinh/du-an/nhom-thuc-dia.png", alt: "Five team members in front of the rice fields and mountains" },
+];
+
 type ThuocTinhDuAn = {
   so: string;
   ten: string;
   loai: string;
   // covers alternate navy / orange down the page
   biaDem?: boolean;
+  lopTen?: string;
   duoiBia?: React.ReactNode;
+  // full-width strip under both columns
+  dai?: React.ReactNode;
   children: React.ReactNode;
 };
 
 // cover on the left like a comic spine, story on the right
-function DuAn({ so, ten, loai, biaDem = false, duoiBia, children }: ThuocTinhDuAn) {
+function DuAn({
+  so,
+  ten,
+  loai,
+  biaDem = false,
+  lopTen = "text-[52px] leading-[55px]",
+  duoiBia,
+  dai,
+  children,
+}: ThuocTinhDuAn) {
+  const vien = biaDem ? "border-dem" : "border-cam";
+
   return (
-    <HienDan className="grid items-start lg:grid-cols-[370fr_942fr]">
-      <div className={`flex flex-col gap-5 p-[30px] ${biaDem ? "bg-dem text-giay" : "bg-cam text-dem"}`}>
-        <p className={`nhan text-[14px] leading-none ${biaDem ? "text-cam" : ""}`}>{`PROJECT ${so}`}</p>
-        <h2 className="font-tieu-de text-[52px] leading-[55px]">{ten}</h2>
-        <p className="nhan text-[13px] leading-[17px]">{loai}</p>
-        {duoiBia}
+    <HienDan>
+      <div className="grid lg:grid-cols-[370fr_942fr]">
+        <div className={`flex flex-col gap-5 p-[30px] ${biaDem ? "bg-dem text-giay" : "bg-cam text-dem"}`}>
+          <p className={`nhan text-[14px] leading-none ${biaDem ? "text-cam" : ""}`}>{`PROJECT ${so}`}</p>
+          <h2 className={`font-tieu-de ${lopTen}`}>{ten}</h2>
+          <p className="nhan text-[13px] leading-[17px]">{loai}</p>
+          {duoiBia}
+        </div>
+        {/* pr-7, not 8: the mockup's text runs 4px wide and we want the same line breaks */}
+        <div className={`flex flex-col gap-4 border-2 bg-giay p-8 pr-7 ${vien}`}>{children}</div>
       </div>
-      {/* pr-7, not 8: the mockup's text runs 4px wide and we want the same line breaks */}
-      <div className={`flex flex-col gap-4 border-2 bg-giay p-8 pr-7 ${biaDem ? "border-dem" : "border-cam"}`}>
-        {children}
-      </div>
+      {dai && <div className={`border-2 bg-giay p-4 ${vien}`}>{dai}</div>}
     </HienDan>
   );
 }
@@ -72,21 +88,14 @@ export default function TrangDuAn() {
         />
 
         <DuAn so="01" ten="SMART UV & HEAT SAFETY STATION" loai="IDEA / ENVIRONMENT" biaDem>
-          <div className="mr-1 grid aspect-video place-items-center bg-[#7e7e7e]">
-            {VIDEO_TRAM_UV ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${layMaVideo(VIDEO_TRAM_UV)}`}
-                title="Smart UV & Heat Safety Station demo"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-                // YouTube refuses to play (error 153) when it can't see who is embedding it
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                loading="lazy"
-                className="h-full w-full"
-              />
-            ) : (
-              <p className="-translate-y-4 text-center text-[24px] leading-[32px] text-[#fcfcfc] underline">Link youtube video</p>
-            )}
+          <div className="mr-1">
+            <TheVideo
+              href="https://youtu.be/6bpSBHUvYJI"
+              anh="/hinh/du-an/video-tram-uv.jpg"
+              alt="Holding up the Smart UV & Heat Safety Station prototype"
+              nhan={"WATCH THE PROJECT DEMO ON YOUTUBE  ↗"}
+              tiLe="aspect-[874/492]"
+            />
           </div>
           <p className="doan">
             Living in Hanoi, I have experienced many extremely hot summer days. Going outside without an umbrella,
@@ -99,7 +108,12 @@ export default function TrangDuAn() {
           </p>
         </DuAn>
 
-        <DuAn so="02" ten="ROBOTIC FINGER JOINT FOR REHABILITATION" loai="EXPLORATION / HEALTH">
+        <DuAn
+          so="02"
+          ten="Robotic Hand for Bamboo Flute Playing Assistance"
+          loai="EXPLORATION / HEALTH"
+          lopTen="text-[46px] leading-[48px]"
+        >
           <p className="doan">
             My grandfather suffered a stroke following a malignant brain tumor. In his final years, I watched his hands
             slowly lose their strength. He struggled to hold a spoon, and sometimes, I had to feed him. What stayed
@@ -147,7 +161,18 @@ export default function TrangDuAn() {
           </p>
         </DuAn>
 
-        <DuAn so="04" ten="SIMPLE FLOOD-WARNING DEVICES" loai="PROTOTYPE / COMMUNITY">
+        <DuAn
+          so="04"
+          ten="SIMPLE FLOOD-WARNING DEVICES"
+          loai="PROTOTYPE / COMMUNITY"
+          dai={
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {anhBaoLu.map((anh) => (
+                <Anh key={anh.src} src={anh.src} alt={anh.alt} className="vien-anh aspect-[311/408]" />
+              ))}
+            </div>
+          }
+        >
           <p className="doan">
             In recent years, severe storms and sudden floods have repeatedly affected mountainous areas in Northern
             Vietnam. Many communities live close to rivers and streams, where rising water can become dangerous very
@@ -167,16 +192,6 @@ export default function TrangDuAn() {
             building a device. It was about seeing whether something we created ourselves could be tested against a
             real problem faced by a real community.
           </p>
-          <LienKetNgoai href={ANH_CANH_BAO_LU} className="phong-to block">
-            <Anh
-              src="/hinh/du-an/canh-bao-lu.jpg"
-              alt="The flood-warning prototype installed by a stream in Nàn Xín, Lào Cai"
-              className="vien-anh h-[760px] max-lg:h-auto max-lg:aspect-[878/760]"
-            />
-          </LienKetNgoai>
-          <LienKetNgoai href={ANH_CANH_BAO_LU} className="lien-ket self-start text-[12px] leading-[20px]">
-            {"VIEW PROJECT PHOTOS  ↗"}
-          </LienKetNgoai>
         </DuAn>
 
         <DuAn
@@ -207,6 +222,11 @@ export default function TrangDuAn() {
             It showed me that creating something is not about getting everything right on the first try. It is about
             being willing to keep asking “Why?” and finding a better way forward.
           </p>
+          <Anh
+            src="/hinh/du-an/xe-tu-lai.png"
+            alt="The autonomous robot with hand-drawn labels: M-Vision camera, SPIKE Prime hub and motor, ultrasonic sensors, counterweight, front and rear wheels"
+            className="aspect-[878/659]"
+          />
         </DuAn>
       </main>
       <ChanTrang nhan="NEXT ISSUE / COMMUNITY" duongDan="/community" />

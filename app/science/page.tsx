@@ -114,8 +114,7 @@ export default function TrangKhoaHoc() {
               <Anh
                 src="/hinh/khoa-hoc/vat-ly.png"
                 alt="Physics work, from Phillip's science and engineering album"
-                cat={[100, 141.129, 0, -8.4]}
-                className="vien-anh h-[290px]"
+                className="vien-anh aspect-[1518/1412]"
               />
             </LienKetNgoai>
           </HienDan>

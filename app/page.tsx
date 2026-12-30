@@ -54,15 +54,15 @@ export default function TrangGioiThieu() {
               <HienDan tre={0.4} className="flex gap-4 max-sm:flex-col">
                 <LienKetNgoai
                   href="https://www.instagram.com/1000daysliving/"
-                  className="nhan nut-truyen flex-1 bg-dem p-4 text-[15px] leading-none text-giay underline"
+                  className="nhan nut-truyen flex-1 border-2 border-dem bg-dem px-2.5 py-3.5 text-center text-[14px] leading-[20px] text-giay underline"
                 >
-                  {"STUDY INSTAGRAM  ↗"}
+                  {"VISIT STUDY INSTAGRAM  ↗"}
                 </LienKetNgoai>
                 <LienKetNgoai
                   href="https://www.facebook.com/profile.php?id=61587542155977"
-                  className="nhan nut-truyen flex-1 bg-cam p-4 text-[15px] leading-none text-dem underline"
+                  className="nhan nut-truyen flex-1 border-2 border-dem bg-cam px-2.5 py-3.5 text-center text-[14px] leading-[20px] text-dem underline"
                 >
-                  {"FACEBOOK  ↗"}
+                  {"VIEW FACEBOOK PROFILE  ↗"}
                 </LienKetNgoai>
               </HienDan>
             </div>

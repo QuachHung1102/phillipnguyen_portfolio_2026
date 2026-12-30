@@ -23,7 +23,13 @@ export default function ThanhDieuHuong() {
         >
           P.
         </Link>
-        <span className="nhan w-[260px] text-[14px] leading-none text-giay max-xl:hidden">PHILLIP / TUNG NGUYEN</span>
+        <Link
+          href="/"
+          transitionTypes={[LAT_LUI]}
+          className="nhan w-[260px] text-[14px] leading-none text-giay transition-colors hover:text-cam max-xl:hidden"
+        >
+          PHILLIP / TUNG NGUYEN
+        </Link>
         {cacSo.map((so, viTri) => (
           <Link
             key={so.duongDan}

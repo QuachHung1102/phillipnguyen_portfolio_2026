@@ -3,6 +3,7 @@ import Anh from "@/components/Anh";
 import ChanTrang from "@/components/ChanTrang";
 import KhungTrang from "@/components/KhungTrang";
 import LienKetNgoai from "@/components/LienKetNgoai";
+import TheVideo from "@/components/TheVideo";
 import TieuDeTrang from "@/components/TieuDeTrang";
 import ChuTach from "@/components/effects/ChuTach";
 import HienDan from "@/components/effects/HienDan";
@@ -13,17 +14,11 @@ export const metadata: Metadata = {
   description: "Volleyball, football, and the music that connects me to Vietnam and the world.",
 };
 
-const DRIVE = "https://drive.google.com";
-
-const anhBongChuyen = [
-  "1nW1b7k2_JUr0D4aXKHUzb3J373WLBOz7",
-  "1LwiRiAGkfKf3qMb3Lzvq91P04S923Jh8",
-  "1MiIsmDwV2YqVKO8mbXgiEXMM3OFQ7w7y",
-  "19f2112DaynmuSjDgpFJmk7vAsTRCKhlO",
-  "1UgCuRikTKPdSUH_NL7qdiUHrz_-rXRZM",
-].map((maTep, viTri) => ({
-  src: `/hinh/so-thich/bong-chuyen-${viTri + 1}.jpg`,
-  duongDan: `${DRIVE}/file/d/${maTep}/view?usp=sharing`,
+// two big ones on top, three small ones under them
+const anhBongChuyen = [1, 2, 3, 4, 5].map((so) => ({
+  src: `/hinh/so-thich/bong-chuyen-${so}.jpg`,
+  alt: `HSGS Volleyball, match photo ${so}`,
+  tiLe: so <= 2 ? "col-span-3 aspect-[619/413]" : "col-span-2 aspect-[408/272]",
 }));
 
 const chuyenBongChuyen = [
@@ -41,6 +36,16 @@ const nhacCu = [
     ten: "BAMBOO FLUTE",
     chuDe: "HERITAGE",
     mau: "bg-troi",
+    lopTen: "text-[48px] leading-[50px]",
+    hinh: (
+      <TheVideo
+        href="https://www.youtube.com/watch?v=bZkKPgXbkl4"
+        anh="/hinh/so-thich/video-sao-truc.jpg"
+        alt="Playing the Vietnamese bamboo flute outdoors"
+        nhan={"WATCH FLUTE PERFORMANCE  ↗"}
+        tiLe="aspect-[332/187]"
+      />
+    ),
     chuyen: [
       "The first time I picked up the flute, I was immediately fascinated by this little-known instrument—not only by its elegant melodies, but also by its design: small, simple, affordable, yet remarkably refined. It showed me that something does not have to be grand to create something extraordinary.",
       "I also love the feeling of playing it. As I blow into the flute, it feels as though all the emotions I have been holding inside are carried directly into the music, leaving me with an incredible sense of release. Beyond that, the bamboo flute is a piece of Vietnamese heritage, shaped by generations of Vietnamese artisans. Whenever I bring it with me to perform internationally, I feel a particular sense of pride knowing that I am not simply playing an instrument—I am sharing a small piece of Vietnam with the world.",
@@ -52,6 +57,17 @@ const nhacCu = [
     ten: "TRADITIONAL DRUM",
     chuDe: "ENERGY",
     mau: "bg-cam",
+    // a size down so both words share one line
+    lopTen: "text-[40px] leading-[46px]",
+    hinh: (
+      <TheVideo
+        href="https://youtube.com/shorts/NNMhMAeEqK0?feature=share"
+        anh="/hinh/so-thich/video-trong.jpg"
+        alt="Playing the Vietnamese traditional drum in a studio"
+        nhan={"WATCH DRUM PERFORMANCE  ↗"}
+        tiLe="aspect-[332/249]"
+      />
+    ),
     chuyen: [
       "This is another magnificent traditional instrument I have had the opportunity to play. Much like the bamboo flute, I am fascinated by its simplicity—but this time, by a simplicity that feels powerful, energetic, and heroic.",
       "Unlike a Western drum set, which combines multiple drums and cymbals, the Vietnamese traditional drum can appear remarkably simple: essentially one drum and a pair of drumsticks. Yet beneath that simplicity lies generations of creativity and craftsmanship. From powerful drum patterns such as khải hoàn (triumphant drum rhythms) to the accompanying movements of the drummer, I gradually realized that making a seemingly simple drum come alive is anything but easy.",
@@ -63,14 +79,20 @@ const nhacCu = [
     ten: "PIANO",
     chuDe: "EXPRESSION",
     mau: "bg-troi",
+    lopTen: "text-[48px] leading-[50px]",
+    hinh: (
+      <Anh
+        src="/hinh/so-thich/piano.jpg"
+        alt="A childhood piano recital, two young performers holding flowers beside the piano with their teacher"
+        className="aspect-[332/267]"
+      />
+    ),
     chuyen: [
       "Piano is another instrument I often turn to in my free time. What fascinates me most is the freedom of my fingers—how two hands can move independently across the keys and transform simple movements into beautiful melodies. Although I am far from being a skilled pianist, I enjoy playing it simply because it helps me relax and clear my mind. At the same time, coordinating both hands through complex patterns gives my brain a fun challenge, keeping me constantly engaged.",
       "Beyond music itself, I see the piano as a bridge to the world. In an international community, music can become a language that brings people together even when we do not share the same words. And while the piano may help me connect with people from around the world, my Vietnamese bamboo flute and traditional drum will always remind me—and show others—where I come from.",
     ],
   },
 ];
-
-const lopLienKet = "lien-ket self-start text-[12px] leading-[20px]";
 
 export default function TrangSoThich() {
   return (
@@ -92,11 +114,9 @@ export default function TrangSoThich() {
             The receive, the set, the spike—everything blended so perfectly. Everyone on the court found their rhythm,
             rising together in beautifully synchronized rallies.
           </p>
-          <div className="grid grid-cols-5 gap-3 max-sm:grid-cols-2">
-            {anhBongChuyen.map((anh, viTri) => (
-              <LienKetNgoai key={anh.src} href={anh.duongDan} className="phong-to block">
-                <Anh src={anh.src} alt={`HSGS Volleyball, match photo ${viTri + 1}`} className="vien-anh aspect-[240/185]" />
-              </LienKetNgoai>
+          <div className="grid grid-cols-6 gap-3.5">
+            {anhBongChuyen.map((anh) => (
+              <Anh key={anh.src} src={anh.src} alt={anh.alt} className={`vien-anh ${anh.tiLe}`} />
             ))}
           </div>
           <LienKetNgoai
@@ -104,12 +124,6 @@ export default function TrangSoThich() {
             className="lien-ket self-start text-[14px] leading-[17px] text-dem"
           >
             {"HSGS VOLLEYBALL  ↗  FACEBOOK.COM/HSGSVC"}
-          </LienKetNgoai>
-          <LienKetNgoai
-            href={`${DRIVE}/drive/folders/1dk_kuj3b1pWd6hRvcddabUI2tzOFukXS?usp=drive_link`}
-            className={`${lopLienKet} text-dem`}
-          >
-            {"VIEW MATCH GALLERY  ↗"}
           </LienKetNgoai>
           <div className="mr-1 grid items-start gap-20 max-lg:gap-8 lg:grid-cols-[844fr_324fr]">
             <div className="flex flex-col gap-5">
@@ -141,8 +155,8 @@ export default function TrangSoThich() {
             <p className="nhan text-[14px] leading-none">02 / FOOTBALL</p>
             <h2 className="font-tieu-de text-[48px] leading-[50px]">ON THE FIELD</h2>
             <LienKetNgoai
-              href={`${DRIVE}/drive/folders/1uGPaFtahqgOio1AOLdkWn5E0N8Wl7g8G?usp=drive_link`}
-              className={`${lopLienKet} text-muc`}
+              href="https://drive.google.com/drive/folders/1uGPaFtahqgOio1AOLdkWn5E0N8Wl7g8G?usp=drive_link"
+              className="lien-ket self-start text-[12px] leading-[20px] text-muc"
             >
               {"VIEW FOOTBALL PHOTOS  ↗"}
             </LienKetNgoai>
@@ -167,26 +181,9 @@ export default function TrangSoThich() {
           <section key={nhac.so} className="grid items-start gap-6 lg:grid-cols-[388fr_900fr]">
             <HienDan className={`flex flex-col gap-[18px] border-2 border-muc p-[26px] text-dem ${nhac.mau}`}>
               <p className="nhan text-[13px] leading-none">{`INSTRUMENT ${nhac.so}`}</p>
-              {/* 288px is the mockup's box, it's what pushes DRUM onto its own line */}
-              <h3 className="max-w-[288px] font-tieu-de text-[48px] leading-[50px]">{nhac.ten}</h3>
+              <h3 className={`font-tieu-de ${nhac.lopTen}`}>{nhac.ten}</h3>
               <p className="nhan text-[15px] leading-none">{nhac.chuDe}</p>
-              {nhac.so === "01" && (
-                <>
-                  <LienKetNgoai
-                    href={`${DRIVE}/file/d/1Wqzs47WVpv3FG9bg5viGJL_CgFVgJZPa/view?usp=drive_link`}
-                    className="phong-to block"
-                  >
-                    <Anh
-                      src="/hinh/so-thich/sao-truc.jpg"
-                      alt="Phillip playing the Vietnamese bamboo flute"
-                      className="vien-anh aspect-[610/500]"
-                    />
-                  </LienKetNgoai>
-                  <LienKetNgoai href={`${DRIVE}/drive/folders/1S7IgCv0bxEaS6oLyxBPYur36Bo6nGwrx`} className={lopLienKet}>
-                    {"VIEW PHOTOS  ↗"}
-                  </LienKetNgoai>
-                </>
-              )}
+              {nhac.hinh}
             </HienDan>
             <HienDan tre={0.12} className="khung flex flex-col gap-4 p-[26px]">
               {nhac.chuyen.map((doan) => (
